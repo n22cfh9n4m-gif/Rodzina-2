@@ -71,6 +71,15 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .endbox p{margin:0 0 12px;color:var(--mute)}
 .foot{margin-top:40px;text-align:center;color:var(--b);font-style:italic;font-size:15px}
 .foot b{font-style:normal}
+.contact{margin-top:56px;border-top:3px solid var(--b);padding-top:26px;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.cbrand b{display:block;font-size:22px;color:var(--b);letter-spacing:.02em}
+.cbrand span{color:var(--mute);font-style:italic;font-size:15px}
+.contact ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.contact li{display:flex;gap:12px;align-items:baseline;font-size:16px}
+.contact .lbl{min-width:84px;color:var(--mute);font-size:14px;text-transform:none}
+.contact a{color:var(--b);text-decoration:none;border-bottom:1px solid var(--bs)}
+.contact a:hover{border-bottom-color:var(--b)}
+.contact a:focus-visible{outline:2px solid var(--b2);outline-offset:2px}
 .tr{border-bottom:1px dotted var(--b);cursor:help;outline:none}
 .tr:focus-visible{background:var(--bs)}
 #tip{position:absolute;display:none;background:var(--ink);color:#fff;padding:6px 10px;border-radius:4px;font-size:15px;max-width:260px;z-index:10;pointer-events:none;line-height:1.4}
@@ -165,7 +174,14 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   <button id="copy" type="button">Skopiuj wynik</button>
   <p id="msg" role="status"></p>
 </div>
-<div class="foot"><b>Między słowami</b> · materiały do nauki polskiego</div>
+<footer class="contact">
+  <div class="cbrand"><b>Między słowami</b><span>materiały do nauki polskiego</span></div>
+  <ul>
+    <li><span class="lbl">Instagram</span><a href="https://www.instagram.com/miedzy_slowami_pl" target="_blank" rel="noopener">@miedzy_slowami_pl</a></li>
+    <li><span class="lbl">Threads</span><a href="https://www.threads.net/@miedzy_slowami_pl" target="_blank" rel="noopener">@miedzy_slowami_pl</a></li>
+    <li><span class="lbl">Telegram</span><span>693 462 466</span></li>
+  </ul>
+</footer>
 
 </div>
 
