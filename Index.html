@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Koniugacja II — praca domowa</title>
+<style>
+:root{--bord:#7a1f2b;--beige:#f5ecdf;--pist:#9cc18a;--ink:#3a2a2c;--ok:#2e7d4f;--bad:#b23a48}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Georgia,serif;background:var(--beige);color:var(--ink);line-height:1.5;padding:0 14px}
+header{background:var(--bord);color:#fff;padding:22px 16px;border-radius:0 0 18px 18px;margin:0 -14px 18px}
+h1{margin:0;font-size:1.5rem}
+header p{margin:4px 0 0;opacity:.92}
+.card{background:#fff;border-radius:14px;padding:16px;margin:0 auto 16px;max-width:760px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.theory{border-left:6px solid var(--pist)}
+.theory h3{margin:0 0 6px;color:var(--bord)}
+.theory table{border-collapse:collapse;margin:6px 0}
+.theory td{padding:2px 12px 2px 0}
+h2{color:var(--bord);font-size:1.15rem;margin:0 0 4px}
+.instr{font-style:italic;margin:0 0 10px}
+.item{margin:8px 0;padding:8px 0;border-bottom:1px dashed #e2d3c2}
+input[type=text],select,textarea{font:inherit;padding:6px 8px;border:1px solid #cdb9a4;border-radius:8px;background:#fffdf9;max-width:100%}
+input[type=text]{width:220px}
+textarea{width:100%;min-height:80px}
+button{font:inherit;background:var(--bord);color:#fff;border:0;border-radius:10px;padding:8px 14px;margin:4px 6px 4px 0;cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button.ghost{background:var(--pist);color:#1d2d17}
+.bank{margin:8px 0 12px}
+.bank button{background:#fff;color:var(--bord);border:1px solid var(--bord)}
+.gap{display:inline-block;min-width:110px;border-bottom:2px solid var(--bord);text-align:center;cursor:pointer;padding:0 6px;color:var(--bord);font-weight:600}
+.fb{font-size:.92rem;margin:4px 0 0}
+.fb.ok{color:var(--ok)}
+.fb.bad{color:var(--bad)}
+.sum{font-weight:600;margin:8px 0 0;color:var(--bord)}
+.passage{background:#fbf7f1;border-radius:10px;padding:12px;margin:0 0 12px}
+.actions{text-align:center;margin:8px 0 16px}
+footer{text-align:center;padding:16px 0 30px;max-width:760px;margin:0 auto}
+footer a{color:var(--bord);text-decoration:none;margin:0 8px;font-weight:600}
+.author{background:#fff;border-radius:14px;padding:14px;text-align:center;max-width:760px;margin:0 auto 20px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;background:var(--bord);color:#fff;padding:8px 14px;border-radius:10px;display:none}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:8px 0}
+.box{background:#fbf7f1;border-radius:12px;padding:10px 12px}
+.box h4{margin:0 0 6px;color:var(--bord);font-size:.95rem}
+.ends{width:100%;border-collapse:collapse;font-size:.92rem}
+.ends th,.ends td{padding:5px 6px;text-align:center;border-bottom:1px solid #eadccb}
+.ends th{color:var(--bord);font-weight:600}
+.ends td:first-child{text-align:left;color:#6b5a5c}
+.ends b{color:var(--bord)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--pist);color:#1d2d17;border-radius:999px;padding:3px 10px;font-size:.88rem}
+.tp{display:flex;gap:10px;align-items:flex-start}
+.tp .badge{flex:0 0 34px;height:34px;border-radius:50%;background:var(--bord);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.tp small{display:block;color:#6b5a5c}
+.socials{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px}
+.sbtn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;color:#fff;text-decoration:none;font-weight:600}
+.sbtn svg{width:20px;height:20px;flex:0 0 20px}
+.sbtn.ig{background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888)}
+.sbtn.th{background:#000}
+.sbtn.tg{background:#229ed9}
+.brand{font-size:1.2rem;color:var(--bord);margin:0;font-weight:700}
+.who{margin:2px 0 0}
+
+body{font-family:Inter,system-ui,sans-serif;background-color:#f5f3ef;background-image:linear-gradient(rgba(120,170,215,.38) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,215,.38) 1px,transparent 1px);background-size:28px 28px;color:#1e1b1b;padding:0 14px 30px;overflow-x:hidden}
+.bar{display:flex;align-items:center;gap:7px;background:#d7d9de;margin:0 -14px;padding:10px 14px}
+.bar i{width:13px;height:13px;border-radius:50%;display:inline-block}
+.bar .url{flex:1;height:14px;background:#fff;border-radius:8px;margin:0 10px}
+.bar .btn{width:60px;height:22px;background:#eef0f3;border-radius:5px;margin-left:6px}
+header{background:none;color:#1e1b1b;padding:22px 4px 8px;margin:0;text-align:left}
+header h1{font-size:2.5rem;font-weight:800;letter-spacing:-1.5px;margin:0;font-style:italic;line-height:1.05;display:inline-block;background:linear-gradient(transparent 62%,#ffd23f 62%,#ffd23f 92%,transparent 92%)}
+header p{font-family:'Space Mono',monospace;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;margin:12px 0 0}
+.stkrow{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;margin:16px 0 4px}
+.stkrow span{font-size:36px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.2));transform:rotate(var(--r,0deg));display:inline-block;animation:bob 3s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes bob{50%{transform:rotate(var(--r,0deg)) translateY(-5px)}}
+#prog{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;background:#f5f3ef;padding:10px 0 8px;margin:0 -14px 10px;padding-left:14px;padding-right:14px}
+#prog>div:first-child{flex:1;height:14px;background:#fff;border:2px solid #1e1b1b;border-radius:99px;overflow:hidden}
+#pf{height:100%;width:0;background:linear-gradient(90deg,#ff6b9a,#ffd23f,#4ad6a7);transition:width .6s cubic-bezier(.2,1.4,.4,1)}
+#pt{font-family:'Space Mono',monospace;font-size:.8rem;font-weight:700;min-width:44px;text-align:right}
+.card{background:#fff;border:0;border-radius:6px;box-shadow:0 6px 14px rgba(20,30,50,.10),0 0 0 2px #fff inset;margin:0 auto 26px;padding:22px 20px 18px;transform:rotate(-.4deg);position:relative;transition:transform .2s}
+.card:nth-of-type(even){transform:rotate(.5deg)}
+.card:hover{transform:rotate(0) translateY(-2px)}
+.card:before{content:"";position:absolute;top:-9px;left:50%;width:70px;height:18px;margin-left:-35px;background:rgba(255,255,255,.6);border:1px solid rgba(0,0,0,.06);transform:rotate(-2deg)}
+.corner{position:absolute;top:-16px;right:-10px;font-size:30px;transform:rotate(14deg);filter:drop-shadow(0 3px 3px rgba(0,0,0,.2));pointer-events:none}
+h2{font-size:1.3rem;font-weight:800;letter-spacing:-.4px;color:#1e1b1b;margin:0 0 6px;padding-right:44px}
+.instr{font-family:'Space Mono',monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:#5b5a63;margin:0 0 12px}
+.ico{display:inline-flex;width:34px;height:34px;border-radius:50%;align-items:center;justify-content:center;font-size:16px;margin-right:8px;vertical-align:middle;box-shadow:0 2px 0 #1e1b1b}
+.item{border-bottom:1px dotted #cfd3da;padding:10px 0}
+input[type=text],select,textarea{border:0;border-bottom:2px solid #1e1b1b;border-radius:0;background:transparent;font-family:Inter,sans-serif;padding:4px 2px;max-width:100%}
+input[type=text]:focus,select:focus,textarea:focus{outline:none;background:#fff8c7}
+textarea{background:#fbfbfa;border:2px solid #1e1b1b;border-radius:6px}
+button{background:#1e1b1b;color:#fff;border-radius:99px;font-family:'Space Mono',monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;padding:10px 16px;transition:transform .15s,box-shadow .15s;box-shadow:0 3px 0 #6d6a74}
+button:hover:not(:disabled){transform:translateY(-2px) scale(1.03);box-shadow:0 5px 0 #6d6a74}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #6d6a74}
+button.ghost{background:#ffd23f;color:#1e1b1b;box-shadow:0 3px 0 #b8900a}
+.bank button{background:#fff;color:#1e1b1b;border:2px solid #1e1b1b;box-shadow:0 3px 0 #1e1b1b;transform:rotate(-1.5deg);border-radius:12px;text-transform:none;font-family:Inter,sans-serif;font-size:.92rem;font-weight:700}
+.bank button:nth-child(even){transform:rotate(1.4deg);background:#ffe0f0}
+.bank button:nth-child(3n){background:#c9f5e0}
+.gap{border-bottom:3px dashed #1e1b1b;background:#fff3a8;padding:2px 10px;border-radius:6px;color:#1e1b1b;font-weight:800;display:inline-block;min-width:110px}
+.sum{display:inline-block;margin-left:10px;font-family:'Space Mono',monospace;font-size:.8rem;font-weight:700;background:#ffd23f;padding:4px 10px;border-radius:99px}
+.fb{font-family:'Space Mono',monospace;font-size:.75rem;margin-top:4px}
+.fb.ok{color:#1d7a46;background:#c9f5e0;display:inline-block;padding:2px 8px;border-radius:99px}
+.fb.bad{color:#b23a48;background:#ffd9e0;display:block;padding:4px 8px;border-radius:8px}
+.passage{background:#fff8e6;border:2px dashed #1e1b1b;border-radius:12px;font-size:.95rem;line-height:1.6}
+.theory{background:#fff;transform:rotate(.3deg)}
+.theory h3{font-size:1.3rem;font-weight:800;margin:0 0 8px}
+.ends th{font-family:'Space Mono',monospace;font-size:.7rem;text-transform:uppercase;color:#5b5a63}
+.ends b{color:#1e1b1b;background:#fff3a8;padding:0 4px;border-radius:4px}
+.box{background:#f7f6f2;border-radius:12px}
+.box h4{font-family:'Space Mono',monospace;text-transform:uppercase;font-size:.72rem;color:#1e1b1b}
+.chip{background:#c9f5e0;color:#1e1b1b;border-radius:99px;font-weight:700;border:2px solid #1e1b1b}
+.tp .badge{background:#ff6b9a;color:#1e1b1b;border-radius:50%;box-shadow:0 2px 0 #1e1b1b}
+.author{background:#fff;border-radius:6px;box-shadow:0 6px 14px rgba(20,30,50,.10);transform:rotate(-.3deg)}
+.brand{font-size:1.6rem;font-weight:800;font-style:italic;color:#1e1b1b;letter-spacing:-.5px}
+.who{font-family:'Space Mono',monospace;font-size:.75rem;text-transform:uppercase;color:#5b5a63}
+.sbtn{border-radius:99px;font-family:'Space Mono',monospace;font-size:.75rem;text-transform:uppercase;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.sbtn:hover{transform:translateY(-2px)}
+.sbtn.th{background:#1e1b1b}
+.sbtn.ig{background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888)}
+.sbtn.tg{background:#229ed9}
+#toast{border-radius:99px;font-family:'Space Mono',monospace;font-size:.75rem;background:#1e1b1b}
+.cf{position:fixed;top:-40px;font-size:24px;animation:fall 2.2s linear forwards;pointer-events:none;z-index:99}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (max-width:480px){
+  header h1{font-size:2.1rem}
+  .stkrow span{font-size:28px}
+  .corner{font-size:24px}
+  .bank button{font-size:.85rem}
+  .card{padding:20px 14px 16px}
+  .ico{width:30px;height:30px;font-size:14px}
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=Space+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="bar"><i style="background:#f06a6a"></i><i style="background:#f5cf55"></i><i style="background:#6cc46c"></i><span class="url"></span><span class="btn"></span><span class="btn"></span></div>
+<header>
+  <h1>Koniugacja II</h1>
+  <p>praca domowa · odmiana czasowników</p>
+  <div class="stkrow">
+    <span style="--r:-12deg;--d:0s">🍎</span>
+    <span style="--r:8deg;--d:.4s">🐚</span>
+    <span style="--r:-6deg;--d:.8s">🧠</span>
+    <span style="--r:14deg;--d:.2s">🔑</span>
+    <span style="--r:-8deg;--d:.6s">📓</span>
+    <span style="--r:10deg;--d:1s">⭐</span>
+    <span style="--r:-10deg;--d:.3s">💖</span>
+    <span style="--r:6deg;--d:.9s">🌈</span>
+  </div>
+</header>
+
+<section class="card theory">
+  <h3>Przypomnienie: koniugacja II</h3>
+  <p style="margin:0 0 8px">Bezokolicznik na <b>-ić, -yć, -eć, -ać</b>: robić, mówić, siedzieć, tańczyć.</p>
+  <div class="grid2">
+    <div class="box">
+      <h4>Końcówki</h4>
+      <table class="ends">
+        <tr><th>osoba</th><th>po cz, sz, rz, ż</th><th>po innych</th></tr>
+        <tr><td>ja</td><td><b>-ę</b></td><td><b>-ę</b></td></tr>
+        <tr><td>ty</td><td><b>-ysz</b></td><td><b>-isz</b></td></tr>
+        <tr><td>on / ona / ono</td><td><b>-y</b></td><td><b>-i</b></td></tr>
+        <tr><td>my</td><td><b>-ymy</b></td><td><b>-imy</b></td></tr>
+        <tr><td>wy</td><td><b>-ycie</b></td><td><b>-icie</b></td></tr>
+        <tr><td>oni / one</td><td><b>-ą</b></td><td><b>-ą</b></td></tr>
+      </table>
+    </div>
+    <div class="box">
+      <h4>Zmiana tematu</h4>
+      <div class="chips">
+        <span class="chip">ci : c</span><span class="chip">si : sz</span><span class="chip">dzi : dz</span>
+        <span class="chip">ści : szcz</span><span class="chip">zi : ź</span><span class="chip">li : l</span><span class="chip">ździ : źdź</span>
+      </div>
+      <p style="margin:8px 0 0;font-size:.9rem">proszę ← prosić · czyszczę ← czyścić · jeżdżę ← jeździć</p>
+      <p style="margin:6px 0 0;font-size:.9rem"><b>Nieregularne:</b> spać (śpię), stać (stoję), bać się (boję się)</p>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="box tp"><span class="badge">A</span><div><b>-e-</b> przed -ć<small>milczeć, musieć, myśleć</small></div></div>
+    <div class="box tp"><span class="badge">B</span><div><b>-i/-y-</b> przed -ć<small>mówić</small></div></div>
+    <div class="box tp"><span class="badge">C</span><div>nieregularne<small>spać, stać, bać się</small></div></div>
+  </div>
+</section>
+
+<div id="prog"><div id="pf"></div><span id="pt">0%</span></div>
+<div id="app"></div>
+
+<div class="actions">
+  <button class="ghost" onclick="cp()">Kopiuj wynik dla nauczycielki</button>
+  <button class="ghost" onclick="clr()">Wyczyść wszystko</button>
+</div>
+
+<div class="author">
+  <p class="brand">Między słowami</p>
+  <p class="who">Анастасия Внук · репетитор польского языка, Wrocław</p>
+  <div class="socials">
+    <a class="sbtn ig" href="https://www.instagram.com/miedzy_slowami_pl" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      <span>Instagram</span>
+    </a>
+    <a class="sbtn th" href="https://www.threads.net/@miedzy_slowami_pl" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><text x="12" y="16.5" font-size="11" text-anchor="middle" fill="currentColor" stroke="none" font-family="Arial,sans-serif" font-weight="700">@</text></svg>
+      <span>Threads</span>
+    </a>
+    <a class="sbtn tg" href="https://t.me/693462466" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.5 4.2 2.9 11.4c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.6-2.5 5 3.7c.9.5 1.6.2 1.8-.9L23 5.6c.3-1.3-.5-1.9-1.5-1.4z"/></svg>
+      <span>Telegram</span>
+    </a>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const DATA = [
+{
+ t:'Uzupełnij lukę', i:'Wpisz właściwą formę czasownika z nawiasu.', k:'in',
+ items:[
+  ['Ja ___ (robić) zakupy w sobotę.', ['robię'], 'robić → ja: robię (-ę).'],
+  ['Ty zawsze ___ (prosić) o pomoc.', ['prosisz'], 'prosić → ty: prosisz (przy ja zmienia się: proszę).'],
+  ['Mój brat ___ (siedzieć) w kuchni.', ['siedzi'], 'siedzieć → on: siedzi (-i).'],
+  ['My ___ (chodzić) na spacery wieczorem.', ['chodzimy'], 'chodzić → my: chodzimy (-imy po dz).'],
+  ['Wy ___ (suszyć) pranie na balkonie.', ['suszycie'], 'suszyć → wy: suszycie (-ycie po sz).'],
+  ['Oni ___ (spać) długo w niedzielę.', ['śpią','spia'], 'spać → oni: śpią (zmiana tematu spa- → śpi-, końcówka -ą).'],
+  ['Ja ___ (tańczyć) w klubie co piątek.', ['tańczę','tancze'], 'tańczyć → ja: tańczę (-ę).'],
+  ['Ona ___ (lubić) muzykę klasyczną.', ['lubi'], 'lubić → ona: lubi (-i).'],
+  ['Ty ___ (kupić) bilety do teatru?', ['kupisz'], 'kupić → ty: kupisz (-isz po p).'],
+  ['My ___ (uczyć) się polskiego razem.', ['uczymy się'], 'uczyć się → my: uczymy się (-ymy po cz).']
+ ]
+},
+{
+ t:'Wybierz właściwą formę', i:'Wybierz z listy formę, która pasuje do zdania.', k:'sel',
+ items:[
+  ['Ja ___ dzisiaj bardzo dużo.', ['robię','robisz','robi'], 'robię', 'ja → -ę.'],
+  ['Marek ___ bardzo głośno.', ['krzyczy','krzyczę','krzyczysz'], 'krzyczy', 'on → -y (po cz).'],
+  ['Dzieci ___ w parku.', ['bawią się','bawię się','bawisz się'], 'bawią się', 'oni → -ą; się zostaje.'],
+  ['Dlaczego ty nie ___ mi o tym?', ['mówisz','mówię','mówi'], 'mówisz', 'ty → -isz.'],
+  ['Pies ___ na dywanie.', ['śpi','śpię','śpisz'], 'śpi', 'spać → on: śpi (nieregularny).'],
+  ['Wy ___ pieszo do szkoły?', ['chodzicie','chodzą','chodzimy'], 'chodzicie', 'wy → -icie.'],
+  ['Ja ___ w pracy od rana.', ['siedzę','siedzisz','siedzi'], 'siedzę', 'ja → -ę.'],
+  ['Ona ___ bardzo ładnie.', ['tańczy','tańczą','tańczysz'], 'tańczy', 'ona → -y (po cz).']
+ ]
+},
+{
+ t:'Odmień czasownik', i:'Odmień czasownik w podanej osobie.', k:'in',
+ items:[
+  ['ja (tworzyć): ___', ['tworzę'], 'tworzyć → ja: tworzę.'],
+  ['ty (prosić): ___', ['prosisz'], 'prosić → ty: prosisz.'],
+  ['on (krzyczeć): ___', ['krzyczy'], 'krzyczeć → on: krzyczy.'],
+  ['my (słyszeć): ___', ['słyszymy'], 'słyszeć → my: słyszymy (-ymy po sz).'],
+  ['wy (bronić): ___', ['bronicie'], 'bronić → wy: bronicie (-icie).'],
+  ['oni (milczeć): ___', ['milczą'], 'milczeć → oni: milczą (typ A).'],
+  ['ona (leżeć): ___', ['leży'], 'leżeć → ona: leży (-y).'],
+  ['ty (potrafić): ___', ['potrafisz'], 'potrafić → ty: potrafisz.'],
+  ['my (chwalić): ___', ['chwalimy'], 'chwalić → my: chwalimy.'],
+  ['oni (wierzyć): ___', ['wierzą'], 'wierzyć → oni: wierzą.'],
+  ['ja (uczyć się): ___', ['uczę się'], 'uczyć się → ja: uczę się (-ę).'],
+  ['ty (bać się): ___', ['boisz się'], 'bać się → ty: boisz się (typ C: boi-).']
+ ]
+},
+{
+ t:'Znajdź i popraw błąd', i:'Każde zdanie ma jeden błąd w odmianie. Napisz poprawne zdanie w całości.', k:'sent',
+ items:[
+  ['Ja robisz zakupy w sobotę.', 'Ja robię zakupy w sobotę.', 'Ja → zawsze -ę.'],
+  ['Ona mówię po polsku.', 'Ona mówi po polsku.', 'ona → -i (nie -ę).'],
+  ['Oni śpi do dziesiątej w niedzielę.', 'Oni śpią do dziesiątej w niedzielę.', 'oni → -ą; spać → śpią.'],
+  ['Ty tworzę ciekawe rzeźby.', 'Ty tworzysz ciekawe rzeźby.', 'ty → -ysz (po rz).'],
+  ['Wy kupi bilety na koncert?', 'Wy kupicie bilety na koncert?', 'wy → -icie.'],
+  ['Ja prosisz o radę.', 'Ja proszę o radę.', 'ja → proszę (s → sz, -ę).']
+ ]
+},
+{
+ t:'Czytanie z pytaniami', i:'Przeczytaj tekst i odpowiedz na pytania.', k:'sel', read:'Mieszkam we Wrocławiu z siostrą Anną. Ona pracuje w małej kawiarni przy rynku i zawsze mówi, że najlepsza jest kawa z mlekiem. Ja uczę się polskiego, dlatego chodzę na zajęcia dwa razy w tygodniu. Wieczorami siedzimy w kuchni i rozmawiamy o planach na wakacje. Anna śpi do dziewiątej, bo w weekend nie chce wstawać wcześnie. Ja w weekend zawsze jeżdżę na rowerze nad rzekę.',
+ items:[
+  ['Gdzie pracuje siostra?', ['w szkole','w kawiarni','w biurze'], 'w kawiarni', 'Tekst: „pracuje w małej kawiarni".'],
+  ['Ile razy w tygodniu autorka chodzi na zajęcia?', ['raz','dwa razy','trzy razy'], 'dwa razy', 'Tekst: „dwa razy w tygodniu".'],
+  ['Co robią wieczorami?', ['śpią','tańczą','siedzą w kuchni i rozmawiają'], 'siedzą w kuchni i rozmawiają', 'Tekst: „siedzimy w kuchni i rozmawiamy".'],
+  ['Do której godziny śpi Anna w weekend?', ['do szóstej','do dziewiątej','do południa'], 'do dziewiątej', 'Tekst: „Anna śpi do dziewiątej".'],
+  ['Co autorka robi w weekend?', ['jeździ na rowerze nad rzekę','śpi do południa','chodzi do kawiarni'], 'jeździ na rowerze nad rzekę', 'Tekst: „zawsze jeżdżę na rowerze nad rzekę".']
+ ]
+},
+{
+ t:'Słowo w banku', i:'Kliknij słowo z banku, a potem wstaw je w lukę. Kliknij lukę, żeby ją wyczyścić.', k:'bank',
+ bank:['bawią się','słyszę','boisz się','stoi','czyścicie','suszy','lubię','chodzimy'],
+ items:[
+  ['Dzieci ___ w ogrodzie.', 'bawią się', 'bawić się → oni: bawią się (się zostaje).'],
+  ['Ja ___ twój głos przez ścianę.', 'słyszę', 'słyszeć → ja: słyszę.'],
+  ['Ty ___ ciemności?', 'boisz się', 'bać się → ty: boisz się (typ C).'],
+  ['Gdzie ___ ten stary samochód?', 'stoi', 'stać → on: stoi (typ C: sta- → stoi-).'],
+  ['Wy ___ mieszkanie w sobotę?', 'czyścicie', 'czyścić → wy: czyścicie.'],
+  ['Babcia ___ pranie na balkonie.', 'suszy', 'suszyć → ona: suszy.'],
+  ['Ja ___ jeździć na rowerze.', 'lubię', 'lubić → ja: lubię.'],
+  ['My ___ do parku po obiedzie.', 'chodzimy', 'chodzić → my: chodzimy.']
+ ]
+},
+{
+ t:'Do którego typu należy czasownik?', i:'Wybierz typ: A, B albo C.', k:'sel',
+ items:[
+  ['milczeć → typ ___', ['A','B','C'], 'A', 'Typ A: -e- przed -ć (milczeć, musieć, myśleć).'],
+  ['musieć → typ ___', ['A','B','C'], 'A', 'Typ A: muszę, musisz, musi.'],
+  ['myśleć → typ ___', ['A','B','C'], 'A', 'Typ A: myślę, myślisz, myśli.'],
+  ['mówić → typ ___', ['A','B','C'], 'B', 'Typ B: -i/-y- przed -ć (mówię, mówisz).'],
+  ['spać → typ ___', ['A','B','C'], 'C', 'Typ C: spać, stać, bać się (śpię, stoję).'],
+  ['stać → typ ___', ['A','B','C'], 'C', 'Typ C: stoję, stoisz, stoi.'],
+  ['bać się → typ ___', ['A','B','C'], 'C', 'Typ C: boję się, boisz się.']
+ ]
+},
+{
+ t:'Więcej czasowników', i:'Uzupełnij zdania. Zwróć uwagę na formę, zmianę tematu i końcówkę.', k:'in',
+ items:[
+  ['Ja ___ (jeździć) do szkoły autobusem.', ['jeżdżę','jezdze'], 'jeździć → ja: jeżdżę (dz → dź/ż).'],
+  ['Ty ___ (jeździć) na uczelnię rowerem?', ['jeździsz','jezdzisz'], 'jeździć → ty: jeździsz.'],
+  ['Gospodyni ___ (czyścić) garnki po obiedzie.', ['czyści','czysci'], 'czyścić → ona: czyści.'],
+  ['My ___ (czyścić) mieszkanie co sobotę.', ['czyścimy','czyscimy'], 'czyścić → my: czyścimy (ja: czyszczę).'],
+  ['Ja nigdy nie ___ (lekceważyć) waszej opinii.', ['lekceważę','lekcewaze'], 'lekceważyć → ja: lekceważę.'],
+  ['Ty ___ (lekceważyć) nasze wnioski.', ['lekceważysz','lekcewazysz'], 'lekceważyć → ty: lekceważysz (-ysz po ż).'],
+  ['Ona ___ (tworzyć) obrazy w weekend.', ['tworzy'], 'tworzyć → ona: tworzy.'],
+  ['Ojciec ___ (suszyć) grzyby na strychu.', ['suszy'], 'suszyć → on: suszy.'],
+  ['Dzieci ___ (bronić) swojego psa.', ['bronią'], 'bronić → oni: bronią.'],
+  ['Ja ___ (prosić) cię o przysługę.', ['proszę','prosze'], 'prosić → ja: proszę.']
+ ]
+},
+{
+ t:'Pisanie', i:'Napisz krótkie teksty. Ten blok nie jest sprawdzany automatycznie: wyślij wynik nauczycielce.', k:'free',
+ items:[
+  'Napisz 3 zdania o tym, co robisz w weekend. Użyj czasowników: robić, chodzić, spać.',
+  'Napisz, o której godzinie śpisz w dni robocze i w weekend. Użyj czasownika spać.',
+  'Napisz 3 zdania o twojej rodzinie albo przyjaciołach: co oni robią? Użyj: mówić, siedzieć, tańczyć.',
+  'Napisz krótki wpis na Instagram o tym, co lubisz w Polsce i co potrafisz robić. Użyj: lubić, potrafić, chwalić.'
+ ]
+},
+{
+ t:'Wywiad', i:'Odpowiedz na pytania pełnymi zdaniami. Ten blok też nie jest sprawdzany automatycznie.', k:'free',
+ items:[
+  'Jak często jeździsz do pracy albo na uczelnię? Czym jeździsz?',
+  'Kto w twojej rodzinie najczęściej mówi po polsku?',
+  'Czego się boisz?',
+  'Gdzie siedzisz, kiedy odpoczywasz w domu?',
+  'Co potrafisz robić najlepiej i co lubisz tworzyć?'
+ ]
+}
+];
+
+const N = s => String(s||'').toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+
+const COL=["#ffd6e0", "#fff3a8", "#c9f5e0", "#d9ccff", "#ffd9b3", "#cdeeff", "#ffe0f0", "#d4f7c5", "#fde2a7", "#e0d4ff"];
+const CORN=["⭐", "💖", "⚡", "🌈", "🎈", "✨", "🔥", "🎯", "🚀", "🍀"];
+const ICO=["✏️", "🔘", "🧮", "🔎", "📖", "🧩", "🗂️", "✍️", "🎤", "➕"];
+function selHTML(id, opts){
+  return `<select id="v${id}" onchange="sv()"><option value="">—</option>${opts.map(o=>`<option>${o}</option>`).join('')}</select>`;
+}
+
+function blockHTML(b, bi){
+  let h = `<section class="card" id="b${bi}"><span class="corner">${CORN[bi]}</span><h2><span class="ico" style="background:${COL[bi]};color:#1e1b1b">${ICO[bi]}</span>${bi+1}. ${b.t}</h2><p class="instr">${b.i}</p>`;
+  if(b.read) h += `<div class="passage">${b.read}</div>`;
+  if(b.k==='bank') h += `<div class="bank">${b.bank.map(w=>`<button onclick="bk(this,${bi})">${w}</button>`).join('')}</div>`;
+  b.items.forEach((it, ii) => {
+    const id = `${bi}_${ii}`;
+    if(b.k==='in'){
+      const q = it[0].replace('___', `<input type="text" id="v${id}" oninput="sv()" autocomplete="off">`);
+      h += `<div class="item"><label>${q}</label><div class="fb" id="f${id}"></div></div>`;
+    } else if(b.k==='sel'){
+      const q = it[0].includes('___') ? it[0].replace('___', selHTML(id, it[1])) : `${it[0]} ${selHTML(id, it[1])}`;
+      h += `<div class="item"><div>${q}</div><div class="fb" id="f${id}"></div></div>`;
+    } else if(b.k==='sent'){
+      h += `<div class="item"><p>Popraw zdanie: <i>${it[0]}</i></p><input type="text" id="v${id}" style="width:100%" oninput="sv()" autocomplete="off"><div class="fb" id="f${id}"></div></div>`;
+    } else if(b.k==='bank'){
+      const q = it[0].replace('___', `<span class="gap" id="g${id}" onclick="ungap('${id}')">___</span>`);
+      h += `<div class="item"><div>${q}</div><div class="fb" id="f${id}"></div></div>`;
+    } else if(b.k==='free'){
+      h += `<div class="item"><p>${it}</p><textarea id="v${bi}_${ii}" oninput="sv()"></textarea></div>`;
+    }
+  });
+  if(b.k!=='free') h += `<button onclick="chk(${bi})">Sprawdź</button><span class="sum" id="s${bi}"></span>`;
+  return h + `</section>`;
+}
+
+function render(){
+  document.getElementById('app').innerHTML = DATA.map(blockHTML).join('');
+  load();
+}
+
+function getVal(bi, ii){
+  const b = DATA[bi];
+  const id = `${bi}_${ii}`;
+  if(b.k==='bank') return document.getElementById('g'+id).dataset.v || '';
+  return document.getElementById('v'+id).value;
+}
+
+function chk(bi){
+  const b = DATA[bi];
+  let ok = 0;
+  b.items.forEach((it, ii) => {
+    const id = `${bi}_${ii}`;
+    const val = getVal(bi, ii);
+    let good, correct, exp;
+    if(b.k==='in'){ good = it[1].map(N).includes(N(val)); correct = it[1][0]; exp = it[2]; }
+    else if(b.k==='sel'){ good = val === it[2]; correct = it[2]; exp = it[3]; }
+    else if(b.k==='sent'){ good = N(val) === N(it[1]); correct = it[1]; exp = it[2]; }
+    else if(b.k==='bank'){ good = val === it[1]; correct = it[1]; exp = it[2]; }
+    if(good) ok++;
+    const fb = document.getElementById('f'+id);
+    fb.className = 'fb ' + (good ? 'ok' : 'bad');
+    fb.innerHTML = good ? '✓ Dobrze!' : (val ? `✗ Poprawnie: <b>${correct}</b>. ${exp}` : `Uzupełnij. Poprawnie: <b>${correct}</b>. ${exp}`);
+  });
+  document.getElementById('s'+bi).textContent = `Wynik: ${ok} / ${b.items.length}`;
+}
+
+function bk(btn, bi){
+  const g = [...document.querySelectorAll(`#b${bi} .gap`)].find(x => !x.dataset.v);
+  if(!g) return;
+  g.dataset.v = btn.textContent;
+  g.textContent = btn.textContent;
+  btn.disabled = true;
+  sv();
+}
+
+function ungap(id){
+  const g = document.getElementById('g'+id);
+  if(!g || !g.dataset.v) return;
+  const v = g.dataset.v;
+  g.dataset.v = '';
+  g.textContent = '___';
+  const bi = id.split('_')[0];
+  const bt = [...document.querySelectorAll(`#b${bi} .bank button`)].find(b => b.disabled && b.textContent === v);
+  if(bt) bt.disabled = false;
+  sv();
+}
+
+function sv(){
+  const o = {};
+  document.querySelectorAll('[id^=v], .gap').forEach(el => {
+    if(el.classList.contains('gap')) o[el.id] = el.dataset.v || '';
+    else o[el.id] = el.value;
+  });
+  try { localStorage.setItem('kon2', JSON.stringify(o)); } catch(e) {}
+}
+
+function load(){
+  let o = {};
+  try { o = JSON.parse(localStorage.getItem('kon2') || '{}'); } catch(e) {}
+  Object.keys(o).forEach(key => {
+    if(key.startsWith('g')){
+      const g = document.getElementById(key);
+      if(g && o[key]){
+        g.dataset.v = o[key];
+        g.textContent = o[key];
+        const bi = key.slice(1).split('_')[0];
+        const bt = [...document.querySelectorAll(`#b${bi} .bank button`)].find(b => !b.disabled && b.textContent === o[key]);
+        if(bt) bt.disabled = true;
+      }
+    } else {
+      const el = document.getElementById(key);
+      if(el) el.value = o[key];
+    }
+  });
+}
+
+function toast(t){
+  const el = document.getElementById('toast');
+  el.textContent = t; el.style.display = 'block';
+  setTimeout(() => el.style.display = 'none', 2200);
+}
+
+function cp(){
+  let t = 'KONIUGACJA II — odpowiedzi\n\n';
+  DATA.forEach((b, bi) => {
+    t += `${bi+1}. ${b.t}\n`;
+    if(b.k === 'free'){
+      b.items.forEach((p, ii) => {
+        const v = document.getElementById(`v${bi}_${ii}`).value;
+        t += `- ${p}\n  ${v || '—'}\n`;
+      });
+    } else {
+      b.items.forEach((it, ii) => {
+        const id = bi + '_' + ii;
+        const val = getVal(bi, ii);
+        const fb = document.getElementById('f' + id);
+        const mark = fb && fb.classList.contains('ok') ? ' ✓' : (fb && fb.classList.contains('bad') ? ' ✗' : '');
+        t += `- ${it[0]} → ${val || '—'}${mark}\n`;
+      });
+      const s = document.getElementById('s' + bi);
+      if(s && s.textContent) t += `  ${s.textContent}\n`;
+    }
+    t += '\n';
+  });
+  copyText(t);
+}
+function copyText(t){
+  const done = () => toast('Skopiowano ✓');
+  const fallback = () => {
+    const ta = document.createElement('textarea');
+    ta.value = t;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select(); ta.setSelectionRange(0, t.length);
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch(e) {}
+    ta.remove();
+    ok ? done() : showBox(t);
+  };
+  if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, fallback);
+  else fallback();
+}
+function showBox(t){
+  const w = document.createElement('div');
+  w.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:999;padding:16px';
+  w.innerHTML = '<div style="background:#fff;border-radius:12px;padding:14px;max-width:560px;width:100%"><p style="margin:0 0 8px;font-weight:700">Zaznacz cały tekst i skopiuj ręcznie:</p><textarea readonly style="width:100%;height:55vh;font-size:14px"></textarea><br><button style="margin-top:10px" onclick="this.parentNode.parentNode.remove()">Zamknij</button></div>';
+  w.querySelector('textarea').value = t;
+  document.body.appendChild(w);
+  w.querySelector('textarea').select();
+}
+
+function clr(){
+  if(!confirm('Wyczyścić wszystkie odpowiedzi?')) return;
+  try { localStorage.removeItem('kon2'); } catch(e) {}
+  location.reload();
+}
+
+render();
+
+const _chk = chk;
+chk = function(bi){
+  _chk(bi);
+  const b = DATA[bi];
+  const okN = document.querySelectorAll(`#b${bi} .fb.ok`).length;
+  const s = document.getElementById('s'+bi);
+  s.textContent = okN === b.items.length ? 'Świetnie! 🎉' : `Wynik: ${okN} / ${b.items.length} 💪`;
+  if(okN === b.items.length) confetti();
+  updProg();
+};
+function updProg(){
+  const all = document.querySelectorAll('.fb').length;
+  const ok = document.querySelectorAll('.fb.ok').length;
+  const p = all ? Math.round(ok / all * 100) : 0;
+  document.getElementById('pf').style.width = p + '%';
+  document.getElementById('pt').textContent = p + '%';
+}
+function confetti(){
+  const cols = ['#ff6b9a','#ffd23f','#4ad6a7','#7b6cff','#ff9f43'];
+  const em = ['✨','⭐','🎉','💖'];
+  for(let i = 0; i < 30; i++){
+    const s = document.createElement('span');
+    s.className = 'cf';
+    s.textContent = em[i % 4];
+    s.style.left = (Math.random() * 100) + 'vw';
+    s.style.animationDelay = (Math.random() * .4) + 's';
+    s.style.color = cols[i % 5];
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 2800);
+  }
+}
+</script>
+</body>
+</html>
